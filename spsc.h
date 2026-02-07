@@ -12,7 +12,7 @@ private:
 
 public:
 
-    const std::vector<int>& getBuffer() const;
+    [[nodiscard]] const std::vector<int>& getBuffer() const;
 
 
     void  allocate(int len);
@@ -20,10 +20,10 @@ public:
 
 
 
-    [[nodiscard]] const bool  TryPush(const int value);
-    // returns false if full, returns true if it
+    [[nodiscard]]  bool TryPush(const int value);
+    // returns false if full, returns true if it pushes successfully
 
-    [[nodiscard]] bool  TryPop(std::vector<int> &output);
+    [[nodiscard]] bool TryPop(int &output);
 
 
 };

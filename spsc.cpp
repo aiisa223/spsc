@@ -9,22 +9,32 @@ const std::vector<int>& spsc::getBuffer() const { // getter function
 }
 
 void spsc::allocate(int len){
-spsc::getBuffer();
     if (len < 2) {
         len = 2;
     }
     buffer.assign(len, 0);
+    length = len;
+    read_idx = 0;
+    write_idx = 0;
 }
 
-const bool spsc::TryPush(const int value) {
+ bool spsc::TryPush(const int value) {
 
-    /*const int next_write{write_idx+1 % length};
+     auto next_write{(write_idx + 1) % length};
 
     if (next_write == read_idx) {
         return false;
-    } */
+    }
     buffer[write_idx] = value;
-    //write_idx = next_write;
-    ++write_idx;
+    write_idx = next_write;
+    return true;
+}
+
+bool spsc::TryPop(int &output){
+if (read_idx == write_idx) {
+    return false; // empty buffer
+}
+    output = buffer[read_idx];
+    read_idx = (read_idx + 1) % length;
     return true;
 }
